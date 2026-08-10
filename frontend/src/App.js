@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import "@/App.css";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -43,6 +44,7 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <Analytics />
     </div>
   );
 }
