@@ -1,0 +1,89 @@
+{
+  "theme": "Dual (Dark Hero & Alternating Light/Dark Sections)",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) with Luxury polish",
+  "narrative": "Tekoha Systems is a Paraguayan software development agency. 'Tekoha' means the place where one lives in community with the environment in Guaraní. The design fuses this cultural identity with high-end, polished software engineering. The aesthetic is extremely clean, minimalist, and editorial, utilizing high contrast (pure blacks and whites) to convey authority and precision.",
+  "colors": {
+    "primary": "#0A0A0A",
+    "secondary": "#FFFFFF",
+    "accent": "#B73225",
+    "background_dark": "#0A0A0A",
+    "background_light": "#F8F9FA",
+    "text_dark_on_light": "#1A1A1A",
+    "text_light_on_dark": "#FFFFFF",
+    "border_dark": "rgba(255, 255, 255, 0.1)",
+    "border_light": "rgba(0, 0, 0, 0.1)"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Outfit",
+      "weights": ["300", "400", "700"],
+      "styling": "Tracking tight, clean, geometric."
+    },
+    "body": {
+      "font_family": "Manrope",
+      "weights": ["400", "500"],
+      "styling": "High legibility, slightly relaxed line height."
+    }
+  },
+  "layout_spacing": {
+    "strategy": "Generous Spacing Philosophy. Sections must have py-24 or py-32. Containers must use p-8 or p-12.",
+    "grid": "Bento grid for services, overlapping elements for hero and benefits."
+  },
+  "components": {
+    "header": {
+      "style": "Glassmorphism on Dark (backdrop-blur-xl bg-black/60) with 1px border-white/10.",
+      "behavior": "Sticky top, z-50. Must include Logo, Links, and primary CTA (Solicitar Presupuesto)."
+    },
+    "hero": {
+      "theme": "Dark",
+      "style": "Full height (min-h-screen). Absolute background image (hero_bg) with opacity-30. Big expressive H1 using Outfit font.",
+      "cta": "Primary button: Solid white background, black text, rounded-none or very slight radius. Opens WhatsApp."
+    },
+    "services": {
+      "theme": "Light",
+      "layout": "Grid Cols 1 md:grid-cols-2 lg:grid-cols-3. Cardless or 1px border cards.",
+      "image_style": "High quality, low corner radius, grayscale on hover or subtle zoom."
+    },
+    "benefits": {
+      "theme": "Dark",
+      "style": "High contrast typography. Focus on 'Why work with us' (Pulido, Profesional, Local)."
+    },
+    "process": {
+      "theme": "Light",
+      "style": "Step-by-step pipeline. Minimalist icons or large numbers."
+    },
+    "contact_cta": {
+      "theme": "Dark",
+      "style": "Large typography CTA. Form simplified to 'Click to WhatsApp'. Floating WhatsApp button fixed bottom-right."
+    }
+  },
+  "media_urls": {
+    "logos": {
+      "dark_bg": "https://customer-assets.emergentagent.com/job_be35fe7c-ff40-42c8-8254-54315586e7f2/artifacts/rvz78hgv_1.png",
+      "light_bg": "https://customer-assets.emergentagent.com/job_be35fe7c-ff40-42c8-8254-54315586e7f2/artifacts/01hcehzo_2.png"
+    },
+    "hero_background": "https://static.prod-images.emergentagent.com/jobs/be35fe7c-ff40-42c8-8254-54315586e7f2/images/6cba0cc4a4693738b7cd4915d92d2884c5d43647fca170b84ec1c5f9e0a83e7d.png",
+    "services": {
+      "web_dev": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwY29kaW5nJTIwc29mdHdhcmUlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3ODAzNTA1NTd8MA&ixlib=rb-4.1.0&q=85",
+      "landing_pages": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwY29kaW5nJTIwc29mdHdhcmUlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3ODAzNTA1NTd8MA&ixlib=rb-4.1.0&q=85",
+      "local_systems": "https://static.prod-images.emergentagent.com/jobs/be35fe7c-ff40-42c8-8254-54315586e7f2/images/300028623f07d18743fe7227451499c5828cf748fdabbcd6c82890cca10e5a31.png",
+      "mobile_apps": "https://images.unsplash.com/photo-1581287053822-fd7bf4f4bfec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwbW9iaWxlJTIwYXBwJTIwZGVzaWduJTIwdWl8ZW58MHx8fHwxNzgwMzUwNTU3fDA&ixlib=rb-4.1.0&q=85",
+      "maintenance": "https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "support_24_7": "https://images.unsplash.com/photo-1553775282-20af80779df7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxjdXN0b21lciUyMHN1cHBvcnQlMjBoZWFkc2V0JTIwdGVjaHxlbnwwfHx8fDE3ODAzNTA1Nzh8MA&ixlib=rb-4.1.0&q=85",
+      "ai_integration": "https://static.prod-images.emergentagent.com/jobs/be35fe7c-ff40-42c8-8254-54315586e7f2/images/3f098d9bf71f3ac0490781713a443791e8ec9e90ab24b483944bd864df294647.png"
+    }
+  },
+  "technical_rules": {
+    "icons": "lucide-react",
+    "animations": "framer-motion for scroll reveals and micro-interactions.",
+    "testing": "All interactive elements must have data-testid attributes."
+  },
+  "whatsapp_integration": {
+    "number": "0986616939",
+    "prefilled_message": "Hola Tekoha Systems, me gustaría solicitar un presupuesto."
+  },
+  "social_links": {
+    "instagram": "https://www.instagram.com/tekoha_systems/",
+    "email": "tekohasystems@gmail.com"
+  }
+}
