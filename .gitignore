@@ -27,8 +27,21 @@ next-env.d.ts
 
 # Production builds
 /build
+frontend/build/
 dist/
 dist
+
+# Raw source assets (optimized copies live in frontend/public/)
+logos/
+Ejemplos de interfaces/
+*.mp4
+
+# Separate video project, not part of the site
+remotion/
+output/
+
+# Scaffold leftovers
+.emergent/
 
 # Environment files (comprehensive coverage)
 

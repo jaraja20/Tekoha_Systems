@@ -1,5 +1,8 @@
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Instagram, Mail, MessageCircle } from "lucide-react";
 import { BRAND, waLink } from "../data/brand";
+import { SERVICE_PAGES } from "../data/servicePages";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -10,12 +13,14 @@ export default function Footer() {
     >
       <div className="tk-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <div className="flex items-center gap-3 mb-6">
-              <img
+              <motion.img
                 src={BRAND.logoOnDark}
                 alt="Tekoha Systems"
                 className="h-12 w-12 object-contain"
+                animate={{ opacity: [0.85, 1, 0.85] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
               <div className="font-display text-2xl font-medium tracking-tight">
                 TEKOHA <span className="text-white/40">SYSTEMS</span>
@@ -31,32 +36,51 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <div className="font-display text-xs tracking-[0.3em] uppercase text-white/40 mb-5">
               Navegación
             </div>
             <ul className="space-y-3 text-white/70">
               {[
-                ["#servicios", "Servicios"],
-                ["#beneficios", "Beneficios"],
-                ["#proceso", "Proceso"],
-                ["#presupuesto", "Presupuesto"],
-                ["#contacto", "Contacto"],
-              ].map(([h, l]) => (
-                <li key={h}>
-                  <a
-                    href={h}
+                ["/#servicios", "Servicios"],
+                ["/#beneficios", "Beneficios"],
+                ["/#proceso", "Proceso"],
+                ["/#presupuesto", "Presupuesto"],
+                ["/#contacto", "Contacto"],
+              ].map(([to, l]) => (
+                <li key={to}>
+                  <Link
+                    to={to}
                     data-testid={`footer-nav-${l.toLowerCase()}`}
                     className="tk-link hover:text-white transition-colors"
                   >
                     {l}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
+            <div className="font-display text-xs tracking-[0.3em] uppercase text-white/40 mb-5">
+              Explorá
+            </div>
+            <ul className="space-y-3 text-white/70">
+              {SERVICE_PAGES.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    to={`/servicios/${s.slug}`}
+                    data-testid={`footer-service-${s.slug}`}
+                    className="tk-link hover:text-white transition-colors"
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
             <div className="font-display text-xs tracking-[0.3em] uppercase text-white/40 mb-5">
               Conectá
             </div>

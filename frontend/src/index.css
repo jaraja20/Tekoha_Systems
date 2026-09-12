@@ -21,24 +21,6 @@ section[id] {
   scroll-margin-top: 80px;
 }
 
-/* Section-level fade-in on enter */
-.tk-section-fade {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.tk-section-fade.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Hide Emergent badge — replaced by floating WhatsApp button */
-#emergent-badge {
-  display: none !important;
-}
-
 body {
   margin: 0;
   font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -81,9 +63,30 @@ code {
   animation: tk-marquee 40s linear infinite;
   width: max-content;
 }
+.tk-marquee-reverse {
+  display: flex;
+  gap: 4rem;
+  animation: tk-marquee-reverse 34s linear infinite;
+  width: max-content;
+}
+.tk-marquee-row:hover .tk-marquee,
+.tk-marquee-row:hover .tk-marquee-reverse {
+  animation-play-state: paused;
+}
 @keyframes tk-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+@keyframes tk-marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-marquee,
+  .tk-marquee-reverse {
+    animation-play-state: paused;
+  }
 }
 
 /* Hero noise grain */
@@ -97,67 +100,62 @@ code {
   z-index: 1;
 }
 
-/* Reveal */
-.tk-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.tk-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Buttons
+   Wrapped in @layer components so Tailwind places this before the utilities
+   layer in the cascade — otherwise `display: inline-flex` here (same
+   specificity as `.hidden`/`.md:inline-flex`) wins on source order alone and
+   ignores responsive `hidden` toggles applied alongside these classes. */
+@layer components {
+  .tk-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--tk-white);
+    color: var(--tk-black);
+    padding: 0.95rem 1.6rem;
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid var(--tk-white);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .tk-btn-primary:hover {
+    background: transparent;
+    color: var(--tk-white);
+    transform: translateY(-2px);
+  }
+  .tk-btn-primary.tk-on-light {
+    background: var(--tk-black);
+    color: var(--tk-white);
+    border-color: var(--tk-black);
+  }
+  .tk-btn-primary.tk-on-light:hover {
+    background: var(--tk-clay);
+    border-color: var(--tk-clay);
+    color: var(--tk-white);
+  }
 
-/* Buttons */
-.tk-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: var(--tk-white);
-  color: var(--tk-black);
-  padding: 0.95rem 1.6rem;
-  font-family: "Manrope", sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 1px solid var(--tk-white);
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-}
-.tk-btn-primary:hover {
-  background: transparent;
-  color: var(--tk-white);
-  transform: translateY(-2px);
-}
-.tk-btn-primary.tk-on-light {
-  background: var(--tk-black);
-  color: var(--tk-white);
-  border-color: var(--tk-black);
-}
-.tk-btn-primary.tk-on-light:hover {
-  background: var(--tk-clay);
-  border-color: var(--tk-clay);
-  color: var(--tk-white);
-}
-
-.tk-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: transparent;
-  color: var(--tk-white);
-  padding: 0.95rem 1.6rem;
-  font-family: "Manrope", sans-serif;
-  font-weight: 500;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 1px solid rgba(255,255,255,0.25);
-  transition: all 0.3s ease;
-}
-.tk-btn-outline:hover {
-  background: rgba(255,255,255,0.08);
-  border-color: var(--tk-white);
+  .tk-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: var(--tk-white);
+    padding: 0.95rem 1.6rem;
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.3s ease;
+  }
+  .tk-btn-outline:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--tk-white);
+  }
 }
 
 /* Card hover */

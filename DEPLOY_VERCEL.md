@@ -1,38 +1,39 @@
 # Tekoha Systems · Deploy en Vercel
 
-## Estado actual
-✅ **La landing está 100% lista para Vercel** — es solo frontend (React), no usa backend ni base de datos, no requiere variables de entorno.
+El sitio es solo frontend (React + CRA/craco). No usa backend, base de datos ni variables de entorno.
 
-## Pasos para deployar
+## Deploy (recomendado: desde la raíz del repo)
 
-### 1. Subir el código a GitHub
-- En la interfaz de Emergent, usá el botón **"Save to GitHub"** para crear/conectar un repositorio.
+1. En [vercel.com](https://vercel.com) → **Add New… → Project** → importá `jaraja20/Tekoha_Systems`.
+2. Dejá **Root Directory** vacío (raíz del repo). El archivo `vercel.json` de la raíz ya define:
+   - Install: `cd frontend && yarn install --frozen-lockfile`
+   - Build: `cd frontend && yarn build`
+   - Output: `frontend/build`
+   - Rewrite de todas las rutas a `index.html` (necesario para React Router: `/servicios/erp`, etc.)
+   - Cache largo para `/static` y las imágenes.
+3. **Deploy**. Cada push a `main` redespliega solo.
 
-### 2. Importar el repo en Vercel
-- Entrá a [vercel.com](https://vercel.com) → **New Project** → importá tu repositorio de GitHub.
+> Alternativa: si preferís poner **Root Directory = `frontend`**, también funciona — `frontend/vercel.json` tiene la misma configuración.
 
-### 3. Configurar el proyecto (lo más importante)
-Como el proyecto tiene `/frontend` y `/backend` separados, Vercel necesita saber que solo buildear el frontend:
+## Variables de entorno
 
-| Setting | Valor |
-|---|---|
-| **Root Directory** | `frontend` ← obligatorio |
-| **Framework Preset** | Create React App (se detecta solo) |
-| **Build Command** | `yarn build` (ya está en `vercel.json`) |
-| **Output Directory** | `build` (ya está en `vercel.json`) |
-| **Install Command** | `yarn install` |
+Ninguna. Si Vercel sugiere `REACT_APP_BACKEND_URL`, dejala vacía.
 
-### 4. Variables de entorno
-**Ninguna requerida.** Si Vercel pide `REACT_APP_BACKEND_URL` por costumbre, dejala vacía — la landing no la usa.
+## Verificación después del deploy
 
-### 5. Deploy
-- Click en **Deploy**. En ~2 minutos tenés la URL en vivo (ej. `tekoha-systems.vercel.app`).
-- Después podés conectar tu dominio propio (ej. `tekohasystems.com.py`) en Vercel → Project Settings → Domains.
+- Abrir la home y una ruta directa (ej. `https://tu-dominio/servicios/sistemas-erp`) → no debe dar 404.
+- La intro animada se ve una vez por sesión; para repetirla, clic en "TEKOHA SYSTEMS" del header.
+- Favicon = `/logo/logo-dark.png`.
 
----
+## Dominio propio
 
-## Notas
+Project Settings → Domains → agregar `tekohasystems.com.py` (o el que uses) y apuntar el DNS según indica Vercel.
 
-- El archivo `frontend/vercel.json` ya tiene la config lista; no necesitás tocar nada más en Vercel salvo el **Root Directory**.
-- El proyecto incluye `@emergentbase/visual-edits` como devDependency. En producción no se carga (está envuelto en try/catch), así que no rompe el build.
-- El script de PostHog y el badge "Made with Emergent" del `index.html` no afectan el deploy en Vercel; el badge se oculta automáticamente vía JS.
+## Desarrollo local
+
+```bash
+cd frontend
+yarn install
+yarn start      # http://localhost:3000
+yarn build      # genera frontend/build
+```

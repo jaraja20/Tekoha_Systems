@@ -10,72 +10,13 @@ export const BRAND = {
   location: "Ciudad del Este · Paraguay",
   // logoOnDark = white logo over black bg (use on dark sections)
   // logoOnLight = black logo over white bg (use on light sections)
-  logoOnDark: "https://customer-assets.emergentagent.com/job_be35fe7c-ff40-42c8-8254-54315586e7f2/artifacts/01hcehzo_2.png",
-  logoOnLight: "https://customer-assets.emergentagent.com/job_be35fe7c-ff40-42c8-8254-54315586e7f2/artifacts/rvz78hgv_1.png",
+  logoOnDark: "/logo/logo-dark.png",
+  logoOnLight: "/logo/logo-light.png",
   heroBg: "https://static.prod-images.emergentagent.com/jobs/be35fe7c-ff40-42c8-8254-54315586e7f2/images/6cba0cc4a4693738b7cd4915d92d2884c5d43647fca170b84ec1c5f9e0a83e7d.png",
 };
 
 export const waLink = (msg = "Hola Tekoha Systems, me gustaría solicitar un presupuesto.") =>
   `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-
-export const SERVICES = [
-  {
-    id: "web",
-    num: "01",
-    title: "Páginas Web",
-    desc: "Sitios institucionales rápidos, accesibles y optimizados para SEO. Cada pixel cuenta tu historia.",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
-    bullets: ["Diseño responsivo", "Performance 95+", "SEO técnico"],
-  },
-  {
-    id: "landing",
-    num: "02",
-    title: "Landing Pages",
-    desc: "Páginas de conversión pensadas para campañas. Copy, diseño y analítica en un único entregable.",
-    image: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
-    bullets: ["A/B testing", "Integración con Meta/Google Ads", "Entrega en 7 días"],
-  },
-  {
-    id: "sistemas",
-    num: "03",
-    title: "Sistemas Locales",
-    desc: "ERPs, facturación, stock y POS para tu negocio. Funcionan en tu red local, sin depender de internet.",
-    image: "https://static.prod-images.emergentagent.com/jobs/be35fe7c-ff40-42c8-8254-54315586e7f2/images/300028623f07d18743fe7227451499c5828cf748fdabbcd6c82890cca10e5a31.png",
-    bullets: ["Adaptados al SET", "Multiusuario", "Backups automáticos"],
-  },
-  {
-    id: "mobile",
-    num: "04",
-    title: "Apps Móviles",
-    desc: "Aplicaciones nativas y multiplataforma para iOS y Android. Una sola base de código, dos tiendas.",
-    image: "https://images.unsplash.com/photo-1581287053822-fd7bf4f4bfec?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
-    bullets: ["React Native / Flutter", "Push notifications", "Publicación en stores"],
-  },
-  {
-    id: "ai",
-    num: "05",
-    title: "Integración de IA",
-    desc: "Asistentes, automatizaciones y chatbots a medida. Conectamos modelos de OpenAI, Claude y Gemini a tus flujos.",
-    image: "https://static.prod-images.emergentagent.com/jobs/be35fe7c-ff40-42c8-8254-54315586e7f2/images/3f098d9bf71f3ac0490781713a443791e8ec9e90ab24b483944bd864df294647.png",
-    bullets: ["Chatbots WhatsApp", "RAG con tus documentos", "Automatización de procesos"],
-  },
-  {
-    id: "mantenimiento",
-    num: "06",
-    title: "Mantenimiento",
-    desc: "Mejoras continuas, actualizaciones de seguridad y monitoreo proactivo de tu plataforma.",
-    image: "https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200",
-    bullets: ["SLA mensual", "Reportes claros", "Mejora continua"],
-  },
-  {
-    id: "soporte",
-    num: "07",
-    title: "Soporte 24/7",
-    desc: "Equipo disponible cuando tu negocio lo necesite. Resolvemos incidentes en minutos, no en días.",
-    image: "https://images.unsplash.com/photo-1553775282-20af80779df7?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
-    bullets: ["WhatsApp directo", "Monitoreo automático", "Respuesta < 15 min"],
-  },
-];
 
 export const BENEFITS = [
   {
@@ -100,13 +41,13 @@ export const BENEFITS = [
   },
   {
     num: "05",
-    title: "Tecnología moderna",
-    desc: "Stack actualizado: React, FastAPI, Mongo, Postgres, IA generativa. Adoptamos lo que te hace ganar tiempo.",
+    title: "Mantenimiento de lo que entregamos",
+    desc: "Actualizaciones de seguridad, backups verificados y mejoras continuas de cada sistema o producto que construimos. No te dejamos con algo que se degrada.",
   },
   {
     num: "06",
-    title: "Acompañamiento real",
-    desc: "Después del lanzamiento seguimos ahí. Mantenimiento, soporte y mejoras forman parte del trato.",
+    title: "Soporte 24/7 para vos",
+    desc: "Si algo falla, hablás por WhatsApp con una persona que puede resolverlo: primer contacto en menos de 15 minutos, incidentes críticos primero.",
   },
 ];
 
@@ -116,4 +57,19 @@ export const PROCESS = [
   { num: "03", title: "Construcción", desc: "Desarrollo iterativo con entregas semanales. Vos ves el avance en vivo." },
   { num: "04", title: "Lanzamiento", desc: "Despliegue en producción, capacitación a tu equipo y handover documentado." },
   { num: "05", title: "Evolución", desc: "Mantenimiento, métricas y mejoras continuas. Tu producto nunca se queda quieto." },
+];
+
+export const STACK = [
+  { id: "react", name: "React", category: "Frontend" },
+  { id: "reactnative", name: "React Native", category: "Mobile" },
+  { id: "flutter", name: "Flutter", category: "Mobile" },
+  { id: "fastapi", name: "FastAPI", category: "Backend" },
+  { id: "node", name: "Node.js", category: "Backend" },
+  { id: "postgres", name: "PostgreSQL", category: "Datos" },
+  { id: "mongo", name: "MongoDB", category: "Datos" },
+  { id: "docker", name: "Docker", category: "Infra" },
+  { id: "openai", name: "OpenAI", category: "IA" },
+  { id: "claude", name: "Claude", category: "IA" },
+  { id: "gemini", name: "Gemini", category: "IA" },
+  { id: "whatsapp", name: "WhatsApp API", category: "Integración" },
 ];

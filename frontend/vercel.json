@@ -4,5 +4,6 @@
   "buildCommand": "yarn build",
   "outputDirectory": "build",
   "installCommand": "yarn install",
-  "devCommand": "yarn start"
+  "devCommand": "yarn start",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
