@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { BRAND, waLink } from "../data/brand";
 import { fadeUp, staggerContainer } from "../lib/motion";
 import useCountUp from "../hooks/useCountUp";
+import useMediaQuery from "../hooks/useMediaQuery";
 
 const STATS = [
   { k: "Proyectos entregados", v: "30+" },
@@ -33,6 +34,13 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
+  // The scroll-linked fade below is a desktop-only flourish: on phones the
+  // viewport height is short and unreliable (browser chrome collapsing,
+  // address-bar resize), so the same 0→0.7 scroll range covers much less
+  // real scrolling distance and the headline/CTAs were vanishing almost as
+  // soon as the user nudged the page — reported as "letters disappearing
+  // fast". On mobile we just keep the content at full opacity instead.
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const markY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const ringsY = useTransform(scrollYProgress, [0, 1], [0, 200]);
   const contentFade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
@@ -69,7 +77,7 @@ export default function Hero() {
       </div>
 
       <motion.div
-        style={{ opacity: contentFade }}
+        style={{ opacity: isDesktop ? contentFade : 1 }}
         className="tk-container relative z-10 pt-40 pb-24 md:pt-48 md:pb-32 min-h-screen flex flex-col"
       >
         {/* Top eyebrow row */}

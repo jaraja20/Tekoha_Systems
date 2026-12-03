@@ -1,24 +1,59 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { SERVICE_PAGES } from "../data/servicePages";
 import { fadeUp, staggerContainer, viewportOnce } from "../lib/motion";
+import useMediaQuery from "../hooks/useMediaQuery";
 
 const CATEGORY_ICON_COLOR = "#B73225";
+const SWIPE_DISTANCE = 60; // px
+const SWIPE_VELOCITY = 500; // px/s
 
-// Visual explorer for the 9 service pages: a list on the left drives a big
-// animated preview (photo + structure strip + CTA) on the right.
+// Visual explorer for the 9 service pages: a list drives a big animated
+// preview (photo + structure strip + CTA). On touch screens the preview
+// itself is swipeable (drag="x") and there are tap arrows, because hovering
+// the list to "preview" a service isn't possible without a mouse.
 export default function ServiceExplorer() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const service = SERVICE_PAGES[index];
+  // Once the person has deliberately picked a service (tap, drag, arrow,
+  // dot) we stop auto-advancing for good — resuming on mouseLeave is a
+  // desktop-only nicety and should never yank back control on touch.
+  const interactedRef = useRef(false);
+  // Below `lg` the list stacks above the preview and runs horizontally, so
+  // autoplay competes with reading; keep autoplay for the desktop "ambient
+  // showcase" layout only.
+  const isDesktopLayout = useMediaQuery("(min-width: 1024px)");
+  // Real mouse available? On a device that CAN hover, hovering a list item
+  // already previews it before the click, so a click should navigate right
+  // away like before. On touch, there's no hover preview, so the first tap
+  // on an item must only preview it — tracked in its own ref rather than
+  // against `isActive`, because touch emulation can fire a synthetic
+  // mouseenter right before the click and set the index early.
+  const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const lastTappedRef = useRef(null);
+
+  const goTo = (i) => {
+    interactedRef.current = true;
+    setPaused(true);
+    setIndex(((i % SERVICE_PAGES.length) + SERVICE_PAGES.length) % SERVICE_PAGES.length);
+  };
 
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || !isDesktopLayout) return undefined;
     const t = setInterval(() => setIndex((i) => (i + 1) % SERVICE_PAGES.length), 5000);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, isDesktopLayout]);
+
+  const handleDragEnd = (_e, info) => {
+    if (info.offset.x <= -SWIPE_DISTANCE || info.velocity.x <= -SWIPE_VELOCITY) {
+      goTo(index + 1);
+    } else if (info.offset.x >= SWIPE_DISTANCE || info.velocity.x >= SWIPE_VELOCITY) {
+      goTo(index - 1);
+    }
+  };
 
   return (
     <section
@@ -26,7 +61,9 @@ export default function ServiceExplorer() {
       data-testid="service-explorer"
       className="bg-[#0A0A0A] text-white py-20 md:py-28 border-b border-white/10 relative overflow-hidden"
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseLeave={() => {
+        if (!interactedRef.current) setPaused(false);
+      }}
     >
       <div className="tk-container">
         <motion.div
@@ -60,6 +97,17 @@ export default function ServiceExplorer() {
                   to={`/servicios/${s.slug}`}
                   onMouseEnter={() => setIndex(i)}
                   onFocus={() => setIndex(i)}
+                  onClick={(e) => {
+                    if (canHover) return; // already previewed on hover — navigate normally
+                    // First tap on this item (in this touch session): just
+                    // preview it in the big panel. Tapping it again — now
+                    // that it's the selected one — follows the link for real.
+                    if (lastTappedRef.current !== i) {
+                      e.preventDefault();
+                      lastTappedRef.current = i;
+                      goTo(i);
+                    }
+                  }}
                   data-testid={`explorer-item-${s.slug}`}
                   className={`group relative shrink-0 snap-start text-left rounded-lg px-4 py-3 border transition-colors min-w-[200px] lg:min-w-0 ${
                     isActive ? "border-white/30 bg-white/[0.04]" : "border-transparent hover:border-white/15"
@@ -82,7 +130,14 @@ export default function ServiceExplorer() {
           </div>
 
           {/* Preview */}
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black min-h-[440px] lg:min-h-[520px]">
+          <motion.div
+            className="relative rounded-2xl overflow-hidden border border-white/10 bg-black min-h-[440px] lg:min-h-[520px] cursor-grab active:cursor-grabbing"
+            style={{ touchAction: "pan-y" }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.12}
+            onDragEnd={handleDragEnd}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={service.slug}
@@ -155,18 +210,45 @@ export default function ServiceExplorer() {
               </AnimatePresence>
             </div>
 
-            {/* progress dots */}
-            <div className="absolute top-5 right-5 flex gap-1.5">
+          </motion.div>
+
+          {/* Controls live in their own row below the card, not overlaid on it:
+              the bottom-anchored text block's height varies a lot from service
+              to service (some have 4 structure chips, some fewer), so anything
+              floated on top of the card risked sitting right over the kicker
+              on the taller ones. Down here it never collides with anything. */}
+          <div className="flex items-center justify-between gap-4">
+            <button
+              type="button"
+              aria-label="Especialidad anterior"
+              onClick={() => goTo(index - 1)}
+              className="w-9 h-9 shrink-0 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+            >
+              <ChevronLeft size={17} />
+            </button>
+
+            <div className="flex gap-0.5">
               {SERVICE_PAGES.map((s, i) => (
                 <button
                   key={s.slug}
                   type="button"
                   aria-label={s.title}
-                  onClick={() => setIndex(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-white" : "w-1.5 bg-white/30 hover:bg-white/60"}`}
-                />
+                  onClick={() => goTo(i)}
+                  className="p-2.5 -m-1"
+                >
+                  <span className={`block h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-white" : "w-1.5 bg-white/30 hover:bg-white/60"}`} />
+                </button>
               ))}
             </div>
+
+            <button
+              type="button"
+              aria-label="Siguiente especialidad"
+              onClick={() => goTo(index + 1)}
+              className="w-9 h-9 shrink-0 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+            >
+              <ChevronRight size={17} />
+            </button>
           </div>
         </div>
       </div>
